@@ -1,0 +1,382 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    background-color: #00304E;
+    font-family: Arial, sans-serif;
+}
+
+/*Acomodo del contenido*/
+.container {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh;
+    grid-template-areas:
+        "header"
+        "main"
+        "footer";
+}
+
+/*Estilo del encabezado*/
+.header {
+    grid-area: header;
+    background-color: #ffffffa1;
+    color: rgb(255, 255, 255);
+    padding: 10px;
+    text-align: center;
+}
+
+/*Configuracion del menu*/
+.navbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+
+.main {
+    grid-area: main;
+    background: rgba(0, 0, 0, 0.8);
+    display:contents; 
+    max-width: 1000px;   
+}
+
+.footer {
+    grid-area: footer;
+    background-color: #c4c4c434;
+    color: rgb(255, 255, 255);
+    font-size: 20px;
+    padding: 10px;
+    text-align: center;
+    align-items: center;
+}
+
+.slider{
+    position: relative;
+    margin-top: -80px;
+    width: 100%;
+    height: 700px;
+    overflow: hidden;
+}
+.item{
+    background-color: #c4c4c4d8;
+    border-radius: 10px;
+    position: absolute;
+    text-align: center;
+    margin-top: 100px;
+    width: 400px;
+    height: 550px;
+    left: calc(43% - 100px);
+    transition:  0.5s;
+    top: 0px;
+}
+img{
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+}
+#next{
+    position: absolute;
+    right: 50px;
+    top: 40%;
+}
+#prev{
+    position: absolute;
+    left: 50px;
+    top: 40%;
+    }
+
+
+
+#prev, #next{
+    color: rgb(255, 255, 255);
+    background: none;
+    border: none;
+    font-size: xxx-large;
+    font-family: monospace;
+    font-weight: bold;
+    opacity: 2;
+    transition: opacity 0.5s;
+    }
+#prev:hover,
+#next:hover{
+    opacity: 0.5;
+    }
+        
+iframe {
+  width: 90%;
+  height: 80%;
+  border: none;
+  border-radius: 30px;
+  margin-top: 10px;
+    }
+        
+.IMG{
+    width: 3cm;
+}
+
+
+#bottone5 {
+    align-items: center;
+    background-color: #25d366;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: .25rem;
+    box-shadow: rgba(0, 0, 0, 0.02) 0 1px 3px 0;
+    box-sizing: border-box;
+    color: rgba(255, 255, 255, 0.85);
+    cursor: pointer;
+    display: inline-flex;
+    font-family: "Playfair Display", serif;
+    font-size: 17px;
+    font-weight: 600;
+    justify-content: center;
+    line-height: 1.25;
+    min-height: 3rem;
+    padding: calc(.875rem - 1px) calc(1.5rem - 1px);
+    text-decoration: none;
+    transition: all 250ms;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    vertical-align: baseline;
+    width: auto;
+    
+}
+
+#bottone5:hover,
+#bottone5:focus {
+    border-color: rgba(0, 0, 0, 0.15);
+    box-shadow: rgba(0, 0, 0, 0.1) 0 4px 12px;
+    color: rgba(0, 0, 0, 0.65);
+}
+
+#bottone5:hover {
+    transform: translateY(-1px);
+}
+
+#bottone5:active {
+    background-color: #F0F0F1;
+    border-color: rgba(0, 0, 0, 0.15);
+    box-shadow: rgba(0, 0, 0, 0.06) 0 2px 4px;
+    color: rgba(0, 0, 0, 0.65);
+    transform: translateY(0);
+}
+
+
+/* El contenedor .item centra su contenido y evita desbordes */
+.item {
+  display: grid;
+  place-items: center;
+  /* Asegura que nada se salga del bloque que ya tienes */
+  overflow: hidden;
+}
+
+/* Componente del producto */
+.item .product {
+  width: 80%;
+  max-width: 300px;          /* opcional: límite interno para no crecer de más */
+  text-align: center;
+  display: grid;
+  gap: 0.75rem;
+  justify-items: center;
+}
+
+/* Imagen principal: se adapta al espacio disponible sin deformarse */
+.item .product-main {
+  width: 60%;
+  /* Si tu main/slider tiene una altura fija, respétala con max-height y deja que contenga */
+  max-height: 100%;
+}
+
+.item .product-photo {
+  width: 100%;
+  height: auto;              /* respeta proporciones */
+  max-height: 100%;
+  object-fit: contain;       /* asegura que nunca se salga ni distorsione */
+  display: block;
+  border-radius: 12px;
+}
+
+/* Miniaturas */
+.item .product-thumbs {
+  display: grid;
+  grid-auto-flow: column;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.item .thumb {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  outline-offset: 4px;
+}
+
+.item .thumb img {
+  display: block;
+  width: 82px;               /* miniaturas pequeñas para no alterar tu layout */
+  height: 82px;
+  object-fit: cover;
+  border-radius: 10px;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+  box-shadow: 0 0 0 2px transparent;
+}
+
+.item .thumb:hover img { transform: scale(1.03); }
+
+.item .thumb.is-active img {
+  box-shadow: 0 0 0 2px rgba(0,0,0,.2);
+}
+
+/* Nombre del producto */
+.item .product-name {
+    font-family: "Playfair Display", serif;
+    font-style: normal;
+    margin: 0;
+    font-size: 30px;
+    color:#000000;
+}
+
+/* Contenedor del riel */
+  .marquee{
+    /* ajusta la altura a tu diseño sin mover nada más */
+    height: 20px;          
+    width: 100%;
+    position: relative;
+    overflow: hidden;       /* oculta cuando entra/sale */
+    --dur: 15s;             /* velocidad: menor = más rápido, mayor = más lento */
+  }
+
+  /* El texto que se mueve */
+  .marquee__text{
+    font-family: "Playfair Display", serif;
+    position: absolute;
+    top: 50%;
+    left: 0;
+    white-space: nowrap;
+    font-weight: 600;
+    /* arranca fuera por la izquierda (-100% del propio ancho) y centrado vertical */
+    transform: translateX(300%) translateY(-50%); 
+    will-change: transform;
+    animation: slide-ltr var(--dur) linear infinite;
+  }
+
+  /* Movimiento izquierda -> derecha */
+  @keyframes slide-ltr{
+    0%   { transform: translateX(335%) translateY(-50%); } /* fuera por la izquierda */
+    100% { transform: translateX(-130%)  translateY(-50%); } /* fuera por la derecha  */
+  }
+
+  /* Accesibilidad: respeta “reducir movimiento” del sistema */
+  @media (prefers-reduced-motion: reduce){
+    .marquee__text{ animation: none; transform: translateY(-50%); }
+  }
+  
+
+
+@media screen and (max-width: 834px) {
+    .IMG{
+        width: 1.5cm;
+    }
+
+}
+
+
+@media only screen and (max-width: 600px){
+    .main .slider{
+        position: relative;
+        width: 100%;
+        overflow: hidden;
+        height: 600px;
+        }
+    .main .item{
+        position: absolute;
+        width: 360px;
+        height: 480px;
+        text-align: center;
+        background-color: #c4c4c4d8;
+        border-radius: 10px;
+        padding: 5px;
+        transition:  0.5s;
+        left: calc(10% - 21px);
+        top: -80px;
+        }
+    .main .item .product-main {
+        width: 50%;
+    }
+    .main .img{
+        width: 100%;
+        height: 100%;
+        border-radius: 10px;
+    }
+    
+    .main #next{
+        position: absolute;
+        right: 50px;
+        top: 85%;
+        }
+    .main #prev{
+        position: absolute;
+        left: 50px;
+        top: 85%;
+        }   
+    .header .navbar-container #bottone5 { 
+        font-size: 12px;
+        width: 60px;
+    }
+    @keyframes slide-ltr{
+        0%   { transform: translateX(100%) translateY(-50%); } /* fuera por la izquierda */
+        100% { transform: translateX(-120%)  translateY(-50%); } /* fuera por la derecha  */
+    }
+}
+
+
+
+@media only screen and (max-width: 1030px){
+
+    .slider{
+        position: relative;
+        margin-top: 0px;
+        width: 100%;
+        height: 800px;
+        overflow: hidden;
+    }
+    .item{
+        position: absolute;
+        text-align: center;
+        margin-top: 100px;
+        width: 400px;
+        height: 600px;
+        left: calc(47% - 160px);
+        transition:  0.5s;
+        top: 0px;
+    }
+    #next{
+        position: absolute;
+        right: 50px;
+        top: 90%;
+    }
+    #prev{
+        position: absolute;
+        left: 50px;
+        top: 90%;
+        }
+}
+
+@media (min-width: 1024px) {
+    .nav-link {
+        color: black;
+        text-decoration: none;
+        padding: 0.5rem 1rem;
+        transition: background-color 0.3s ease;
+    }
+}
+
